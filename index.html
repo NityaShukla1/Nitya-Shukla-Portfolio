@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Nitya Shukla – Software Engineer</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body,html{background:#141414;color:white;font-family:system-ui,-apple-system,sans-serif}
+.nfx{background:#141414;min-height:100vh}
+.nav{background:linear-gradient(to bottom,rgba(0,0,0,0.9),transparent);padding:14px 40px;display:flex;align-items:center;gap:20px;position:sticky;top:0;z-index:10;flex-wrap:wrap}
+.nlogo{font-size:26px;font-weight:700;color:#E50914;letter-spacing:-1px;flex-shrink:0}
+.nav-links{display:flex;gap:20px;flex-wrap:wrap}
+.nav-links a{color:#e5e5e5;text-decoration:none;font-size:13px;cursor:pointer}
+.nav-links a:hover{color:white}
+.nav-r{margin-left:auto;display:flex;align-items:center;gap:16px}
+.nav-r a{color:#e5e5e5;text-decoration:none;font-size:12px}
+.nav-r a:hover{color:white}
+.hero-banner{background:linear-gradient(to right,#141414 30%,transparent),linear-gradient(to top,#141414 10%,transparent),linear-gradient(135deg,#1a0a0a 0%,#2c1a0e 40%,#0a0a1a 100%);padding:60px 40px 80px;min-height:340px;display:flex;align-items:flex-end}
+.hero-content{max-width:480px}
+.hero-badge{background:#E50914;color:white;font-size:11px;font-weight:600;padding:3px 10px;border-radius:3px;display:inline-block;margin-bottom:12px;letter-spacing:0.5px}
+.hero-name{font-size:52px;font-weight:700;color:white;line-height:1;margin-bottom:8px}
+.hero-role{font-size:16px;color:#e5e5e5;margin-bottom:16px}
+.hero-desc{font-size:13px;color:#b3b3b3;line-height:1.6;margin-bottom:20px;max-width:420px}
+.hero-btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn-play{background:white;color:#141414;border:none;padding:10px 24px;border-radius:4px;font-size:14px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+.btn-play:hover{background:#e5e5e5}
+.btn-more{background:rgba(109,109,110,0.7);color:white;border:none;padding:10px 24px;border-radius:4px;font-size:14px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+.btn-more:hover{background:rgba(109,109,110,0.9)}
+.hero-meta{display:flex;gap:16px;margin-top:16px;flex-wrap:wrap}
+.hero-meta-item{font-size:12px;color:#b3b3b3;display:flex;align-items:center;gap:6px}
+.green-dot{width:7px;height:7px;border-radius:50%;background:#46d369;display:inline-block}
+.row-section{padding:0 40px 32px}
+.row-title{font-size:20px;font-weight:500;color:white;margin-bottom:14px}
+.cards-scroll{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:6px}
+.ncard{background:#2f2f2f;border-radius:4px;overflow:hidden;cursor:pointer;transition:transform 0.2s}
+.ncard:hover{transform:scale(1.04)}
+.ncard-thumb{height:100px;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:700;color:rgba(255,255,255,0.15);font-style:italic}
+.ncard-thumb.t1{background:linear-gradient(135deg,#831010,#E50914)}
+.ncard-thumb.t2{background:linear-gradient(135deg,#0d3b6b,#1a6bb5)}
+.ncard-thumb.t3{background:linear-gradient(135deg,#1a4a1a,#2d7a2d)}
+.ncard-body{padding:10px 12px 14px}
+.ncard-title{font-size:12px;font-weight:500;color:white;margin-bottom:3px;line-height:1.3}
+.ncard-sub{font-size:11px;color:#b3b3b3}
+.ncard-badge{display:inline-block;background:#E50914;color:white;font-size:9px;padding:2px 6px;border-radius:2px;margin-top:5px;font-weight:600}
+.ncard-badge.green{background:#46d369;color:#141414}
+.ncard-badge.amber{background:#f5a623;color:#141414}
+.exp-row{display:flex;flex-direction:column;gap:10px}
+.exp-item{background:#1f1f1f;border:0.5px solid #333;border-radius:6px;padding:16px;border-left:3px solid #E50914}
+.exp-item:hover{background:#252525}
+.exp-top{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.exp-title-txt{font-size:14px;font-weight:500;color:white}
+.exp-co{font-size:12px;color:#54b3d6;margin-top:2px}
+.exp-cl{font-size:11px;color:#b3b3b3;margin-top:2px}
+.exp-date-tag{font-size:11px;background:#2f2f2f;border:0.5px solid #444;padding:3px 9px;border-radius:10px;color:#b3b3b3;white-space:nowrap}
+.exp-bullets{padding-left:14px}
+.exp-bullets li{font-size:12px;color:#b3b3b3;line-height:1.6;margin-bottom:3px}
+.exp-bullets li b{color:#e5e5e5;font-weight:500}
+.skill-section{background:#1f1f1f;border-radius:6px;padding:18px 20px;margin-bottom:10px}
+.skill-cat{font-size:11px;font-weight:500;color:#b3b3b3;margin-bottom:8px;text-transform:uppercase;letter-spacing:0.5px}
+.spills{display:flex;flex-wrap:wrap;gap:6px}
+.spill{background:#2f2f2f;border:0.5px solid #444;border-radius:3px;padding:4px 12px;font-size:12px;color:#e5e5e5}
+.spill:hover{border-color:#E50914;color:white}
+.cert-list{display:flex;flex-direction:column;gap:8px}
+.cert-card{background:#1f1f1f;border:0.5px solid #333;border-radius:6px;padding:12px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.cert-num{width:36px;height:36px;border-radius:50%;background:#E50914;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;color:white}
+.cert-name{font-size:13px;font-weight:500;color:white}
+.cert-by{font-size:11px;color:#b3b3b3;margin-top:2px}
+.cert-verify{font-size:11px;color:#46d369;font-weight:500;margin-left:auto;white-space:nowrap}
+.stats-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-bottom:28px}
+.stat-box{background:#1f1f1f;border-radius:6px;padding:14px;text-align:center}
+.stat-n{font-size:22px;font-weight:600;color:white}
+.stat-l{font-size:11px;color:#b3b3b3;margin-top:3px}
+.ticker-wrap{overflow:hidden;background:#000;padding:6px 0;border-top:0.5px solid #333;border-bottom:0.5px solid #333}
+.ticker{display:flex;animation:tick 24s linear infinite;width:max-content}
+.ticker:hover{animation-play-state:paused}
+.tick-item{font-size:11px;color:#b3b3b3;white-space:nowrap;padding:0 24px;border-right:0.5px solid #333}
+.tick-item span{color:#E50914;margin-right:6px}
+@keyframes tick{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.contact-bar{background:#000;padding:10px 40px;display:flex;gap:20px;justify-content:center;flex-wrap:wrap;font-size:12px;color:#b3b3b3}
+.contact-bar a{color:#E50914;text-decoration:none}
+.contact-bar a:hover{text-decoration:underline}
+.nfx-footer{background:#141414;border-top:0.5px solid #333;padding:20px 40px;text-align:center}
+.footer-links{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;margin-bottom:8px}
+.footer-links a{color:#b3b3b3;text-decoration:none;font-size:12px}
+.footer-links a:hover{color:white}
+.footer-copy{font-size:11px;color:#666}
+.divider{height:1px;background:#222;margin:0 0 28px}
+@media(max-width:600px){
+  .nav,.row-section,.contact-bar,.nfx-footer{padding-left:16px;padding-right:16px}
+  .hero-banner{padding:40px 16px 60px}
+  .hero-name{font-size:34px}
+  .cards-scroll{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+<div class="nfx">
+<nav class="nav">
+  <div class="nlogo">N</div>
+  <div class="nav-links">
+    <a href="#experience">Experience</a>
+    <a href="#projects">Projects</a>
+    <a href="#skills">Skills</a>
+    <a href="#certifications">Certifications</a>
+  </div>
+  <div class="nav-r">
+    <a href="https://linkedin.com/in/" target="_blank">LinkedIn</a>
+    <a href="https://github.com/" target="_blank">GitHub</a>
+    <a href="mailto:nityashukla909@gmail.com">Mail</a>
+  </div>
+</nav>
+<div class="hero-banner">
+  <div class="hero-content">
+    <div class="hero-badge">NOW AVAILABLE</div>
+    <div class="hero-name">Nitya Shukla</div>
+    <div class="hero-role">Software Engineer &middot; 1.5 yrs &middot; Mumbai</div>
+    <div class="hero-desc">Analytical and detail-oriented Software Engineer with experience in Python, SQL, and data pipeline development — specializing in data engineering, automation, and analytics across Financial and healthcare domains.</div>
+    <div class="hero-btns">
+      <a class="btn-play" href="mailto:nityashukla909@gmail.com">&#9654; Contact me</a>
+      <a class="btn-more" href="https://linkedin.com/in/" target="_blank">&#128279; LinkedIn</a>
+    </div>
+    <div class="hero-meta">
+      <div class="hero-meta-item"><span class="green-dot"></span> Open to work</div>
+      <div class="hero-meta-item">B.Tech CS &middot; CGPA 8.64</div>
+      <div class="hero-meta-item">AIR 105 &middot; Geek Goddess</div>
+      <div class="hero-meta-item">Oracle Certified</div>
+    </div>
+  </div>
+</div>
+<div class="ticker-wrap">
+  <div class="ticker">
+    <div class="tick-item"><span>&#9654;</span>Python</div><div class="tick-item"><span>&#9654;</span>SQL</div><div class="tick-item"><span>&#9654;</span>FastAPI</div><div class="tick-item"><span>&#9654;</span>Data Engineering</div><div class="tick-item"><span>&#9654;</span>ETL Pipelines</div><div class="tick-item"><span>&#9654;</span>Data Analysis</div><div class="tick-item"><span>&#9654;</span>Automation</div><div class="tick-item"><span>&#9654;</span>NLP</div><div class="tick-item"><span>&#9654;</span>Git</div><div class="tick-item"><span>&#9654;</span>MySQL</div><div class="tick-item"><span>&#9654;</span>Pytest</div><div class="tick-item"><span>&#9654;</span>Agile</div><div class="tick-item"><span>&#9654;</span>MongoDB</div><div class="tick-item"><span>&#9654;</span>RAG</div><div class="tick-item"><span>&#9654;</span>Flask</div><div class="tick-item"><span>&#9654;</span>SDLC</div>
+    <div class="tick-item"><span>&#9654;</span>Python</div><div class="tick-item"><span>&#9654;</span>SQL</div><div class="tick-item"><span>&#9654;</span>FastAPI</div><div class="tick-item"><span>&#9654;</span>Data Engineering</div><div class="tick-item"><span>&#9654;</span>ETL Pipelines</div><div class="tick-item"><span>&#9654;</span>Data Analysis</div><div class="tick-item"><span>&#9654;</span>Automation</div><div class="tick-item"><span>&#9654;</span>NLP</div><div class="tick-item"><span>&#9654;</span>Git</div><div class="tick-item"><span>&#9654;</span>MySQL</div><div class="tick-item"><span>&#9654;</span>Pytest</div><div class="tick-item"><span>&#9654;</span>Agile</div><div class="tick-item"><span>&#9654;</span>MongoDB</div><div class="tick-item"><span>&#9654;</span>RAG</div><div class="tick-item"><span>&#9654;</span>Flask</div><div class="tick-item"><span>&#9654;</span>SDLC</div>
+  </div>
+</div>
+<div style="height:28px"></div>
+<div class="row-section">
+  <div class="stats-row">
+    <div class="stat-box"><div class="stat-n">1.5</div><div class="stat-l">Years experience</div></div>
+    <div class="stat-box"><div class="stat-n">3</div><div class="stat-l">Companies</div></div>
+    <div class="stat-box"><div class="stat-n">100K+</div><div class="stat-l">Data points analyzed</div></div>
+    <div class="stat-box"><div class="stat-n">95%+</div><div class="stat-l">Client satisfaction</div></div>
+    <div class="stat-box"><div class="stat-n">AIR 105</div><div class="stat-l">Geek Goddess 2020</div></div>
+  </div>
+</div>
+<div class="row-section" id="projects">
+  <div class="row-title">Featured projects</div>
+  <div class="cards-scroll">
+    <div class="ncard">
+      <div class="ncard-thumb t1">FIN</div>
+      <div class="ncard-body">
+        <div class="ncard-title">Financial Data Pipeline &amp; Analytics Dashboard</div>
+        <div class="ncard-sub">Python &middot; Pandas &middot; SQL &middot; MySQL &middot; ETL</div>
+        <div class="ncard-badge">Data Engineering</div>
+      </div>
+    </div>
+    <div class="ncard">
+      <div class="ncard-thumb t3">H2O</div>
+      <div class="ncard-body">
+        <div class="ncard-title">Water Quality Prediction &amp; Data Analysis</div>
+        <div class="ncard-sub">Python &middot; ML &middot; Pandas &middot; Data Analysis</div>
+        <div class="ncard-badge green">ML</div>
+      </div>
+    </div>
+    <div class="ncard">
+      <div class="ncard-thumb t2">MED</div>
+      <div class="ncard-body">
+        <div class="ncard-title">Healthcare Dataset Analysis &ndash; Novartis</div>
+        <div class="ncard-sub">Python &middot; MySQL &middot; Excel &middot; Statistical Analysis</div>
+        <div class="ncard-badge amber">Analytics</div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="row-section" id="experience">
+  <div class="divider"></div>
+  <div class="row-title">Professional experience</div>
+  <div class="exp-row">
+    <div class="exp-item">
+      <div class="exp-top">
+        <div>
+          <div class="exp-title-txt">Software Engineer &ndash; AI/ML</div>
+          <div class="exp-co">Bootlabs Technologies &middot; Mumbai</div>
+          <div class="exp-cl">Clients: Reliance Jio Finance Bot &amp; NPCI Automation</div>
+        </div>
+        <div class="exp-date-tag">Nov 2025 &ndash; Present</div>
+      </div>
+      <ul class="exp-bullets">
+        <li>Built and maintained <b>automated data ingestion and validation pipelines</b> for HDFC-NPCI financial datasets; implemented structured file processing logic ensuring data integrity and naming compliance across transaction records.</li>
+        <li>Designed an <b>audit logging and analytics system</b> to track pipeline execution, enable operational traceability, and support monitoring and debugging workflows at scale.</li>
+        <li>Performed <b>large-scale data analysis and output validation</b> for the Jio Finance Bot across credit, insurance, and fixed deposit domains; verified system outputs against business logic and expected data patterns.</li>
+        <li>Conducted <b>log analysis and metrics validation</b> to identify data anomalies, pipeline bottlenecks, and system defects; collaborated with development teams for root cause analysis and resolution.</li>
+        <li>Reduced manual data processing dependency significantly through <b>intelligent automation</b> of repetitive ingestion and audit workflows.</li>
+      </ul>
+    </div>
+    <div class="exp-item">
+      <div class="exp-top">
+        <div>
+          <div class="exp-title-txt">Software Development Engineer</div>
+          <div class="exp-co">American Chase LLP &middot; Indore</div>
+        </div>
+        <div class="exp-date-tag">Aug 2024 &ndash; Nov 2025</div>
+      </div>
+      <ul class="exp-bullets">
+        <li>Performed <b>EIB-based data uploads, SQL queries, and Python-based data transformation scripts</b> for validation and reconciliation within Workday and OACS platforms.</li>
+        <li>Built an <b>end-to-end Python data processing application</b> replacing manual client workflows; implemented unit tests with Pytest ensuring data reliability and pipeline correctness.</li>
+        <li>Collaborated cross-functionally to deliver production-ready data workflows, achieving <b>95%+ client satisfaction</b>.</li>
+      </ul>
+    </div>
+    <div class="exp-item">
+      <div class="exp-top">
+        <div>
+          <div class="exp-title-txt">Data Analyst Intern</div>
+          <div class="exp-co">CustomerInsights.ai &middot; Hyderabad</div>
+        </div>
+        <div class="exp-date-tag">Apr 2024 &ndash; Jun 2024</div>
+      </div>
+      <ul class="exp-bullets">
+        <li>Contributed to <b>healthcare data analytics for Novartis</b>; cleaned, filtered, and analyzed 100,000+ data points to extract actionable insights, delivering a <b>20% increase in operational efficiency</b>.</li>
+        <li>Applied <b>Python, MySQL, and Excel</b> for data wrangling, transformation, and reporting across cross-functional analytics workflows.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+<div class="row-section" id="skills">
+  <div class="divider"></div>
+  <div class="row-title">Technical skills</div>
+  <div class="skill-section">
+    <div class="skill-cat">Languages &amp; query</div>
+    <div class="spills"><span class="spill">Python</span><span class="spill">SQL</span><span class="spill">NumPy</span><span class="spill">Pandas</span></div>
+  </div>
+  <div class="skill-section">
+    <div class="skill-cat">Data engineering</div>
+    <div class="spills"><span class="spill">ETL Pipelines</span><span class="spill">Data Ingestion</span><span class="spill">Data Validation</span><span class="spill">Automation</span><span class="spill">Audit Logging</span></div>
+  </div>
+  <div class="skill-section">
+    <div class="skill-cat">Analytics &amp; ML</div>
+    <div class="spills"><span class="spill">Data Analysis</span><span class="spill">ML</span><span class="spill">DL</span><span class="spill">NLP</span><span class="spill">RAG</span><span class="spill">OpenAI</span><span class="spill">Prompt Engineering</span><span class="spill">Excel</span><span class="spill">Microsoft Tools</span></div>
+  </div>
+  <div class="skill-section">
+    <div class="skill-cat">Databases &amp; tools</div>
+    <div class="spills"><span class="spill">MySQL</span><span class="spill">PostgreSQL</span><span class="spill">MongoDB</span><span class="spill">OACS</span><span class="spill">FastAPI</span><span class="spill">Flask</span><span class="spill">Git</span><span class="spill">GitHub</span><span class="spill">Postman</span><span class="spill">Pytest</span></div>
+  </div>
+</div>
+<div class="row-section">
+  <div class="divider"></div>
+  <div class="row-title">Education</div>
+  <div class="exp-item" style="border-left-color:#46d369">
+    <div class="exp-top">
+      <div>
+        <div class="exp-title-txt">B.Tech &ndash; Computer Science</div>
+        <div class="exp-co">Oriental College of Technology, Bhopal</div>
+      </div>
+      <div class="exp-date-tag">2020 &ndash; 2024</div>
+    </div>
+    <div style="font-size:12px;color:#b3b3b3;margin-top:6px">CGPA: <b style="color:white">8.64</b></div>
+  </div>
+</div>
+<div class="row-section" id="certifications">
+  <div class="divider"></div>
+  <div class="row-title">Certifications &amp; achievements</div>
+  <div class="cert-list">
+    <div class="cert-card">
+      <div class="cert-num">&#127942;</div>
+      <div style="flex:1;min-width:0"><div class="cert-name">Oracle Cloud Infrastructure 2025 &ndash; Data Science Professional</div><div class="cert-by">Oracle &middot; 1Z0-1110-25</div></div>
+      <div class="cert-verify">&#10003; Verified</div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-num">&#9729;</div>
+      <div style="flex:1;min-width:0"><div class="cert-name">30 Days of Google Cloud</div><div class="cert-by">Qwiklabs &amp; Google &middot; Hands-on labs completed</div></div>
+      <div class="cert-verify">&#10003; Verified</div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-num">&#127941;</div>
+      <div style="flex:1;min-width:0"><div class="cert-name">AIR 105 &ndash; Geek Goddess Coding Contest</div><div class="cert-by">Grand Finale &middot; National Level &middot; 2020</div></div>
+      <div class="cert-verify">&#10003; Ranked</div>
+    </div>
+  </div>
+</div>
+<div style="height:16px"></div>
+<div class="contact-bar">
+  <span>+91 7805893664</span>
+  <a href="mailto:nityashukla909@gmail.com">nityashukla909@gmail.com</a>
+  <a href="https://linkedin.com/in/" target="_blank">LinkedIn</a>
+  <a href="https://github.com/" target="_blank">GitHub</a>
+</div>
+<div class="nfx-footer">
+  <div class="footer-links">
+    <a href="mailto:nityashukla909@gmail.com">Contact</a>
+    <a href="https://linkedin.com/in/" target="_blank">LinkedIn</a>
+    <a href="https://github.com/" target="_blank">GitHub</a>
+  </div>
+  <div class="footer-copy">Nitya Shukla &middot; Software Engineer &middot; Mumbai</div>
+</div>
+</div>
+</body>
+</html>
